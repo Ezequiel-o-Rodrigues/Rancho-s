@@ -117,6 +117,12 @@
     .model-content .button { width: 100%; min-height: 47px; font-size: .82rem; }
     .catalog-footnote { margin: 20px 0 0; color: var(--coffee-light); font-size: .75rem; text-align: center; }
 
+    .video-section { background: var(--cream); }
+    .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
+    .video-card { overflow: hidden; border: 1px solid var(--sand); border-radius: 20px; background: var(--white); box-shadow: 0 10px 30px rgba(62,44,34,.06); }
+    .video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--coffee); object-fit: cover; }
+    .video-card h3 { margin: 0; padding: 16px 19px 18px; font: 500 1.3rem var(--serif); }
+
     .materials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .material-card { overflow: hidden; border: 1px solid var(--sand); border-radius: 20px; background: white; }
     .material-body { height: 100%; padding: 22px; }
@@ -176,7 +182,7 @@
       .process-grid { grid-template-columns: repeat(2, 1fr); }
       .materials-grid { grid-template-columns: repeat(2, 1fr); }
       .material-card:last-child { grid-column: 1 / -1; }
-      .material-card:last-child img { height: 250px; }
+      .model-gallery { grid-auto-rows: 120px; }
     }
     @media (max-width: 680px) {
       .container { width: min(100% - 32px, 520px); }
@@ -208,8 +214,8 @@
       .model-gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 110px; }
       .model-gallery img:first-child { grid-column: span 2; grid-row: span 2; }
       .step { min-height: 200px; }
-      .model-gallery { grid-auto-rows: 120px; }
       .materials-grid { grid-template-columns: 1fr; }
+      .video-grid { grid-template-columns: 1fr; }
       .material-card:last-child { grid-column: auto; }
       .config-form { grid-template-columns: 1fr; gap: 16px; }
       .field-full, .config-submit, .config-help { grid-column: auto; }
@@ -241,6 +247,7 @@
         <a href="#sobre">Nossa construção</a>
         <a href="#processo">Como trabalhamos</a>
         <a href="#modelos">Modelos</a>
+        <a href="#video">Vídeo</a>
         <a href="#materiais">Materiais</a>
         <a href="#contato">Contato</a>
         <a class="mobile-cta" href="#configurador">Monte seu rancho</a>
@@ -346,6 +353,32 @@
           </article>
         </div>
         <p class="catalog-footnote">Fotos reais de um projeto executado. Medidas e acabamentos de novos projetos são definidos conforme as necessidades do cliente e a avaliação técnica do local.</p>
+      </div>
+    </section>
+
+    <section class="section video-section" id="video">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Veja em movimento</p>
+          <h2>Conheça o rancho em vídeo.</h2>
+          <p>Assista às apresentações e veja mais detalhes deste projeto.</p>
+        </div>
+        <div class="video-grid">
+          <article class="video-card">
+            <video controls preload="none" playsinline poster="images/rancho-panoramica.png">
+              <source src="videos/apresentacao-rancho.mp4" type="video/mp4">
+              Seu navegador não conseguiu reproduzir este vídeo.
+            </video>
+            <h3>Apresentação do rancho</h3>
+          </article>
+          <article class="video-card">
+            <video controls preload="none" playsinline poster="images/rancho-vista-lateral.png">
+              <source src="videos/rancho-em-detalhes.mp4" type="video/mp4">
+              Seu navegador não conseguiu reproduzir este vídeo.
+            </video>
+            <h3>Mais detalhes do projeto</h3>
+          </article>
+        </div>
       </div>
     </section>
 

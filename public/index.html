@@ -20,432 +20,96 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --cream: #FAF8F5;
-      --beige: #F3EDE4;
-      --sand: #EAE2D6;
-      --coffee: #3E2C22;
-      --coffee-light: #655044;
-      --wood: #A56F4B;
-      --green: #2E6846;
-      --white: #fff;
-      --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", Arial, sans-serif;
-      --shadow: 0 18px 48px rgba(62, 44, 34, .10);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body { margin: 0; background: var(--cream); color: var(--coffee); font-family: var(--sans); line-height: 1.65; }
-    img { display: block; width: 100%; }
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font: inherit; }
-    button, a, select { -webkit-tap-highlight-color: transparent; }
-    .container { width: min(1160px, calc(100% - 44px)); margin-inline: auto; }
-    .eyebrow { margin: 0 0 12px; color: var(--wood); font-size: .73rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-    .section { padding: 100px 0; }
-    .section-heading { max-width: 700px; margin: 0 auto 48px; text-align: center; }
-    .section-heading h2, .intro-copy h2 { margin: 0; font: 500 clamp(2.1rem, 4vw, 3.4rem)/1.15 var(--serif); letter-spacing: -.025em; }
-    .section-heading > p:last-child { max-width: 600px; margin: 16px auto 0; color: var(--coffee-light); }
-    .button { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 10px; padding: 13px 22px; border: 1px solid transparent; border-radius: 999px; background: var(--coffee); color: var(--cream); font-size: .9rem; font-weight: 600; transition: background .2s, transform .2s, border-color .2s; cursor: pointer; }
-    .button:hover { background: #574033; transform: translateY(-2px); }
-    .button-outline { border-color: var(--sand); background: transparent; color: var(--coffee); }
-    .button-outline:hover { border-color: var(--coffee); background: var(--cream); }
-    .button-light { background: var(--cream); color: var(--coffee); }
-    .button-light:hover { background: var(--beige); }
-    .icon { width: 19px; height: 19px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-    .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(234, 226, 214, .8); background: rgba(250, 248, 245, .94); backdrop-filter: blur(14px); }
-    .nav { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; }
-    .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: var(--coffee); color: var(--cream); }
-    .brand-name { display: block; font: 600 1.22rem/1.1 var(--serif); }
-    .brand-subtitle { display: block; margin-top: 4px; color: var(--wood); font-size: .62rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
-    .nav-links { display: flex; align-items: center; gap: 27px; color: var(--coffee-light); font-size: .84rem; font-weight: 500; }
-    .nav-links a:hover, .footer a:hover { color: var(--wood); }
-    .nav-cta { min-height: 44px; padding: 10px 18px; font-size: .82rem; }
-    .menu-toggle { display: none; border: 0; background: transparent; color: var(--coffee); cursor: pointer; }
-
-    .hero { position: relative; overflow: hidden; padding: 68px 0 82px; }
-    .hero::before { position: absolute; z-index: -1; top: 0; right: 0; width: 42%; height: 100%; border-bottom-left-radius: 110px; background: var(--beige); content: ""; }
-    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; }
-    .hero-copy { padding: 14px 0; }
-    .hero-tag { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 20px; padding: 8px 13px; border: 1px solid var(--sand); border-radius: 999px; background: rgba(234, 226, 214, .55); color: var(--coffee); font-size: .72rem; font-weight: 600; }
-    .hero-tag span { width: 8px; height: 8px; border-radius: 50%; background: var(--wood); }
-    .hero h1 { max-width: 640px; margin: 0; font: 500 clamp(2.8rem, 5.2vw, 4.7rem)/1.08 var(--serif); letter-spacing: -.04em; }
-    .hero h1 em { color: var(--wood); font-weight: 400; }
-    .hero-copy > p { max-width: 550px; margin: 22px 0 26px; color: var(--coffee-light); font-size: 1.02rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 28px; color: var(--coffee-light); font-size: .79rem; }
-    .hero-note .icon { color: var(--wood); }
-    .hero-photo { position: relative; min-height: 480px; overflow: hidden; border-radius: 30px; background: var(--sand); box-shadow: var(--shadow); }
-    .hero-photo > img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
-    .hero-photo::after { position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(38, 29, 23, .62)); content: ""; }
-    .photo-caption { position: absolute; z-index: 1; right: 20px; bottom: 20px; left: 20px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 17px 19px; border: 1px solid rgba(255,255,255,.55); border-radius: 18px; background: rgba(250,248,245,.94); }
-    .photo-caption small { display: block; color: var(--wood); font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    .photo-caption strong { display: block; margin-top: 3px; font: 500 1.13rem var(--serif); }
-    .caption-icon { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--coffee); color: white; }
-
-    .intro { background: var(--beige); }
-    .intro-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 68px; }
-    .intro-photo { position: relative; min-height: 500px; }
-    .intro-photo img { height: 500px; border-radius: 26px; object-fit: cover; box-shadow: var(--shadow); }
-    .photo-stamp { position: absolute; right: -24px; bottom: 25px; max-width: 225px; padding: 19px; border-radius: 18px; background: var(--coffee); color: var(--cream); box-shadow: var(--shadow); }
-    .photo-stamp strong { display: block; margin-bottom: 5px; font: 500 1.25rem var(--serif); }
-    .photo-stamp span { color: rgba(250,248,245,.8); font-size: .78rem; }
-    .intro-copy h2 { margin-bottom: 17px; }
-    .intro-copy > p:not(.eyebrow) { color: var(--coffee-light); }
-    .feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 27px; }
-    .feature { display: flex; align-items: flex-start; gap: 11px; padding: 15px; border: 1px solid rgba(62,44,34,.09); border-radius: 15px; background: rgba(250,248,245,.73); }
-    .feature .icon { margin-top: 2px; color: var(--wood); }
-    .feature strong { display: block; font-size: .84rem; }
-    .feature span { display: block; margin-top: 3px; color: var(--coffee-light); font-size: .73rem; line-height: 1.45; }
-
-    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .step { position: relative; min-height: 235px; padding: 25px 22px; border: 1px solid var(--sand); border-radius: 20px; background: var(--cream); box-shadow: 0 9px 28px rgba(62,44,34,.035); }
-    .step-number { color: var(--wood); font: 400 2.4rem var(--serif); }
-    .step .icon-wrap { position: absolute; top: 24px; right: 21px; display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: var(--beige); color: var(--coffee); }
-    .step h3 { margin: 18px 0 8px; font: 500 1.35rem var(--serif); }
-    .step p { margin: 0; color: var(--coffee-light); font-size: .81rem; }
-    .process-callout { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 28px; color: var(--coffee-light); font-size: .84rem; text-align: center; }
-    .process-callout .icon { color: var(--wood); }
-
-    .applications { background: var(--beige); }
-    .application-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 1000px; margin: 0 auto; }
-    .application-card { display: flex; min-height: 82px; align-items: center; gap: 11px; padding: 14px; border: 1px solid var(--sand); border-radius: 16px; background: var(--cream); }
-    .application-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 11px; background: var(--white); color: var(--wood); }
-    .application-card h3 { margin: 0; font: 500 1.05rem/1.3 var(--serif); }
-
-    .catalog { background: var(--beige); }
-    .model-grid { display: grid; grid-template-columns: minmax(0, 900px); justify-content: center; gap: 22px; }
-    .model-card { overflow: hidden; border: 1px solid var(--sand); border-radius: 22px; background: var(--cream); box-shadow: 0 10px 30px rgba(62,44,34,.05); }
-    .model-gallery { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 140px; gap: 7px; overflow: hidden; background: var(--sand); }
-    .model-gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-    .model-gallery img:first-child { grid-column: span 2; grid-row: span 2; }
-    .model-card:hover .model-gallery img { transform: scale(1.025); }
-    .model-label { position: absolute; top: 15px; left: 15px; padding: 7px 12px; border-radius: 999px; background: rgba(250,248,245,.94); color: var(--coffee); font-size: .69rem; font-weight: 700; }
-    .model-content { padding: 22px; }
-    .model-content h3 { margin: 0 0 6px; font: 500 1.55rem var(--serif); }
-    .model-content > p { margin: 0 0 17px; color: var(--coffee-light); font-size: .82rem; }
-    .model-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 0 0 19px; padding: 14px 0; border-top: 1px solid var(--sand); border-bottom: 1px solid var(--sand); list-style: none; }
-    .model-specs li { display: flex; align-items: flex-start; gap: 8px; color: var(--coffee-light); font-size: .75rem; }
-    .model-specs .icon { width: 16px; height: 16px; color: var(--wood); }
-    .model-content .button { width: 100%; min-height: 47px; font-size: .82rem; }
-    .catalog-footnote { margin: 20px 0 0; color: var(--coffee-light); font-size: .75rem; text-align: center; }
-
-    .video-section { background: var(--cream); }
-    .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
-    .video-card { overflow: hidden; border: 1px solid var(--sand); border-radius: 20px; background: var(--white); box-shadow: 0 10px 30px rgba(62,44,34,.06); }
-    .video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--coffee); object-fit: cover; }
-    .video-card h3 { margin: 0; padding: 16px 19px 18px; font: 500 1.3rem var(--serif); }
-
-    .materials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .material-card { overflow: hidden; border: 1px solid var(--sand); border-radius: 20px; background: white; }
-    .material-body { height: 100%; padding: 22px; }
-    .material-icon { display: grid; width: 42px; height: 42px; margin-bottom: 14px; place-items: center; border-radius: 13px; background: var(--beige); color: var(--wood); }
-    .material-body h3 { margin: 0 0 7px; font: 500 1.35rem var(--serif); }
-    .material-body p { margin: 0; color: var(--coffee-light); font-size: .79rem; }
-    .material-note { margin-top: 28px; padding: 17px 20px; border-left: 3px solid var(--wood); border-radius: 0 12px 12px 0; background: var(--beige); color: var(--coffee-light); font-size: .82rem; }
-
-    .configurator { background: var(--coffee); color: var(--cream); }
-    .configurator .section-heading > p:last-child { color: rgba(250,248,245,.72); }
-    .configurator .eyebrow { color: #D3AD82; }
-    .config-box { max-width: 900px; margin: auto; padding: clamp(22px, 5vw, 48px); border: 1px solid rgba(255,255,255,.14); border-radius: 25px; background: rgba(255,255,255,.055); }
-    .config-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .field { display: flex; flex-direction: column; gap: 7px; }
-    .field-full { grid-column: 1 / -1; }
-    .field label, .group-label { color: rgba(250,248,245,.9); font-size: .8rem; font-weight: 600; }
-    .field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 11px 13px; border: 1px solid rgba(255,255,255,.2); border-radius: 11px; outline: none; background: #FAF8F5; color: var(--coffee); font-size: .85rem; }
-    .field textarea { min-height: 82px; resize: vertical; }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: #D3AD82; box-shadow: 0 0 0 3px rgba(211,173,130,.18); }
-    .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .choice { display: flex; min-height: 48px; align-items: center; gap: 9px; padding: 11px 13px; border: 1px solid rgba(255,255,255,.2); border-radius: 11px; background: rgba(255,255,255,.06); color: rgba(250,248,245,.9); font-size: .79rem; cursor: pointer; }
-    .choice input { accent-color: #D3AD82; }
-    .config-submit { grid-column: 1 / -1; width: 100%; margin-top: 4px; }
-    .config-help { grid-column: 1 / -1; margin: -10px 0 0; color: rgba(250,248,245,.62); font-size: .72rem; text-align: center; }
-
-    .contact { background: var(--beige); }
-    .contact-panel { display: grid; grid-template-columns: .9fr 1.1fr; overflow: hidden; border: 1px solid var(--sand); border-radius: 26px; background: var(--cream); box-shadow: var(--shadow); }
-    .contact-copy { padding: clamp(28px, 5vw, 52px); background: var(--cream); }
-    .contact-copy h2 { margin: 0 0 14px; font: 500 clamp(2rem, 4vw, 3rem)/1.15 var(--serif); }
-    .contact-copy > p:not(.eyebrow) { color: var(--coffee-light); font-size: .9rem; }
-    .contact-details { display: grid; gap: 13px; margin-top: 26px; }
-    .contact-link { display: flex; align-items: center; gap: 12px; font-size: .9rem; font-weight: 600; }
-    .contact-link .icon { color: var(--wood); }
-    .contact-note { margin-top: 20px; color: var(--coffee-light); font-size: .76rem; }
-    .contact-actions { display: grid; align-content: center; gap: 12px; padding: clamp(28px, 5vw, 52px); background: var(--beige); }
-    .contact-actions > p { margin: 0 0 7px; color: var(--coffee-light); font-size: .83rem; }
-    .contact-actions .button { justify-content: flex-start; }
-    .contact-actions .button .icon { margin-left: auto; }
-
-    .footer { padding: 55px 0 24px; background: var(--coffee); color: rgba(250,248,245,.88); }
-    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; padding-bottom: 35px; border-bottom: 1px solid rgba(250,248,245,.15); }
-    .footer .brand-name { color: var(--cream); }
-    .footer .brand-subtitle { color: #D3AD82; }
-    .footer p { max-width: 370px; color: rgba(250,248,245,.67); font-size: .82rem; }
-    .footer h3 { margin: 0 0 11px; color: #D3AD82; font: 500 1.2rem var(--serif); }
-    .footer-links { display: grid; gap: 8px; color: rgba(250,248,245,.75); font-size: .82rem; }
-    .footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 20px; color: rgba(250,248,245,.52); font-size: .7rem; }
-    .floating-whatsapp { position: fixed; z-index: 15; right: 20px; bottom: 20px; display: flex; width: 58px; height: 58px; align-items: center; justify-content: center; border: 3px solid var(--cream); border-radius: 50%; background: var(--green); color: white; box-shadow: 0 8px 24px rgba(0,0,0,.2); transition: transform .2s; }
-    .floating-whatsapp:hover { transform: translateY(-3px); }
-
-    @media (max-width: 900px) {
-      .nav-links { gap: 15px; font-size: .77rem; }
-      .nav-cta { display: none; }
-      .hero-grid { gap: 30px; }
-      .hero-photo { min-height: 420px; }
-      .intro-grid { gap: 42px; }
-      .process-grid { grid-template-columns: repeat(2, 1fr); }
-      .application-grid { grid-template-columns: repeat(2, 1fr); }
-      .materials-grid { grid-template-columns: repeat(2, 1fr); }
-      .material-card:last-child { grid-column: 1 / -1; }
-      .model-gallery { grid-auto-rows: 120px; }
-    }
-    @media (max-width: 680px) {
-      .container { width: min(100% - 32px, 520px); }
-      .section { padding: 72px 0; }
-      .nav { min-height: 68px; }
-      .brand-mark { width: 38px; height: 38px; }
-      .brand-name { font-size: 1.08rem; }
-      .menu-toggle { display: grid; width: 42px; height: 42px; place-items: center; }
-      .nav-links { position: absolute; top: 67px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 9px 16px 16px; border-bottom: 1px solid var(--sand); background: var(--cream); box-shadow: 0 14px 22px rgba(62,44,34,.08); }
-      .nav-links.open { display: flex; flex-direction: column; }
-      .nav-links a { padding: 12px 8px; }
-      .nav-links .mobile-cta { display: block; margin-top: 8px; padding: 12px 15px; border-radius: 999px; background: var(--coffee); color: var(--cream); text-align: center; }
-      .hero { padding: 43px 0 60px; }
-      .hero::before { top: 42%; width: 75%; height: 58%; border-bottom-left-radius: 70px; }
-      .hero-grid, .intro-grid, .contact-panel { grid-template-columns: 1fr; }
-      .hero-grid { gap: 32px; }
-      .hero h1 { font-size: clamp(2.65rem, 13vw, 4rem); }
-      .hero-copy > p { font-size: .93rem; }
-      .hero-actions { display: grid; }
-      .hero-photo { min-height: 355px; border-radius: 23px; }
-      .photo-caption { right: 12px; bottom: 12px; left: 12px; padding: 13px; }
-      .photo-caption strong { font-size: 1rem; }
-      .intro-grid { gap: 38px; }
-      .intro-photo { min-height: 365px; margin-right: 12px; }
-      .intro-photo img { height: 365px; }
-      .photo-stamp { right: -12px; bottom: 16px; max-width: 190px; padding: 14px; }
-      .feature-list { grid-template-columns: 1fr; }
-      .process-grid, .model-grid { grid-template-columns: 1fr; }
-      .model-gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 110px; }
-      .model-gallery img:first-child { grid-column: span 2; grid-row: span 2; }
-      .step { min-height: 200px; }
-      .materials-grid { grid-template-columns: 1fr; }
-      .video-grid { grid-template-columns: 1fr; }
-      .material-card:last-child { grid-column: auto; }
-      .config-form { grid-template-columns: 1fr; gap: 16px; }
-      .field-full, .config-submit, .config-help { grid-column: auto; }
-      .choice-row { grid-template-columns: 1fr; }
-      .contact-panel { border-radius: 22px; }
-      .contact-copy, .contact-actions { padding: 28px 22px; }
-      .footer-grid { grid-template-columns: 1fr; gap: 25px; }
-      .footer-bottom { flex-direction: column; }
-      .floating-whatsapp { right: 14px; bottom: 14px; width: 54px; height: 54px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style></style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="#inicio" aria-label="Ranchos 2 Irmãos, página inicial">
-        <span class="brand-mark" aria-hidden="true">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M3 19 12 5l9 14M6 15h12M9 10h6M5 19h14"/></svg>
-        </span>
-        <span><span class="brand-name">Ranchos 2 Irmãos</span><span class="brand-subtitle">Feito para viver bem</span></span>
-      </a>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
-        <a href="#sobre">Nossa construção</a>
-        <a href="#processo">Como trabalhamos</a>
-        <a href="#aplicacoes">Aplicações</a>
-        <a href="#modelos">Modelos</a>
-        <a href="#video">Vídeo</a>
-        <a href="#materiais">Materiais</a>
-        <a href="#contato">Contato</a>
-        <a class="mobile-cta" href="#configurador">Monte seu rancho</a>
-      </nav>
-      <a class="button nav-cta" href="#configurador">Monte seu projeto <span aria-hidden="true">↗</span></a>
+<header class="site-header"><div class="container nav">
+  <a class="brand" href="#inicio" aria-label="Ranchos 2 Irmãos, página inicial">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19 12 5l9 14M6 15h12M9 10h6M5 19h14"/></svg></span>
+    <span><span class="brand-name">Ranchos 2 Irmãos</span><span class="brand-subtitle">Estruturas de madeira sob medida</span></span>
+  </a>
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
+    <a href="#produtos">O que fazemos</a><a href="#como-funciona">Como funciona</a><a href="#obras">Obras</a><a href="#contato">Contato</a>
+  </nav>
+  <a class="btn nav-cta" href="#configurador">Monte seu rancho</a>
+</div></header>
+<main id="inicio">
+  <div class="hero">
+    <img src="images/rancho-panoramica.png" alt="Rancho de madeira pronto, com telhado cerâmico, deck e vegetação ao redor" width="1600" height="1000" fetchpriority="high">
+    <div class="hero-txt"><div class="container">
+      <h1>Rancho de madeira, pronto no seu terreno.</h1>
+      <p>Sob medida, sem alvenaria, montado no local. Você escolhe, a gente constrói.</p>
+      <a class="btn" href="https://wa.me/5564992070004?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20de%20estrutura%20de%20madeira%20sob%20medida." target="_blank" rel="noopener noreferrer">Pedir orçamento no WhatsApp</a>
+    </div></div>
+  </div>
+  <div class="fatos"><div class="container"><span>Sob medida</span><span>Sem alvenaria</span><span>Montagem no local</span><span>Seg a sex, 8h às 18h</span></div></div>
+
+  <section id="produtos"><div class="container">
+    <h2>O que a gente constrói</h2>
+    <p class="sub">Toque num produto pra ver detalhes, ou peça o orçamento direto.</p>
+    <div class="prods">
+<article class="prod prod-wide">
+        <a class="prod-foto" href="rancho-de-madeira.html"><img src="images/rancho-panoramica.png" alt="Vista ampla de rancho de madeira com telhado cerâmico e deck" width="1200" height="800" loading="lazy" decoding="async"></a>
+        <div class="prod-txt"><h3>Rancho de madeira</h3><p>Seu espaço de lazer, do tamanho do seu terreno.</p>
+        <p class="prod-links"><a href="rancho-de-madeira.html">Ver detalhes</a><a class="prod-wa" href="https://wa.me/5564992070004?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20de%20rancho%20de%20madeira%20sob%20medida." target="_blank" rel="noopener noreferrer">Pedir orçamento</a></p></div>
+      </article>
+<article class="prod">
+        <a class="prod-foto" href="quiosque-de-madeira.html"><img src="images/rancho-frontal.png" alt="Quiosque de madeira aberto com deck" width="1200" height="800" loading="lazy" decoding="async"></a>
+        <div class="prod-txt"><h3>Quiosque de madeira</h3><p>Sombra boa pra reunir a família.</p>
+        <p class="prod-links"><a href="quiosque-de-madeira.html">Ver detalhes</a><a class="prod-wa" href="https://wa.me/5564992070004?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20de%20quiosque%20de%20madeira%20sob%20medida." target="_blank" rel="noopener noreferrer">Pedir orçamento</a></p></div>
+      </article>
+<article class="prod">
+        <a class="prod-foto" href="area-gourmet-fogao-a-lenha.html"><img src="images/rancho-detalhe.png" alt="Detalhe da estrutura de madeira e telhas cerâmicas" width="1200" height="800" loading="lazy" decoding="async"></a>
+        <div class="prod-txt"><h3>Área gourmet e fogão a lenha</h3><p>Fogão a lenha com cobertura sob medida.</p>
+        <p class="prod-links"><a href="area-gourmet-fogao-a-lenha.html">Ver detalhes</a><a class="prod-wa" href="https://wa.me/5564992070004?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20de%20%C3%A1rea%20gourmet%20e%20fog%C3%A3o%20a%20lenha%20sob%20medida." target="_blank" rel="noopener noreferrer">Pedir orçamento</a></p></div>
+      </article>
+<article class="prod">
+        <a class="prod-foto" href="garagem-de-madeira.html"><img src="images/rancho-vista-completa.png" alt="Cobertura de madeira com veículo estacionado" width="1200" height="800" loading="lazy" decoding="async"></a>
+        <div class="prod-txt"><h3>Garagem de madeira</h3><p>Seu carro coberto, sem obra de alvenaria.</p>
+        <p class="prod-links"><a href="garagem-de-madeira.html">Ver detalhes</a><a class="prod-wa" href="https://wa.me/5564992070004?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20de%20garagem%20de%20madeira%20sob%20medida." target="_blank" rel="noopener noreferrer">Pedir orçamento</a></p></div>
+      </article>
+<article class="prod">
+        <a class="prod-foto" href="galinheiro-de-madeira.html"><img src="images/rancho-vista-lateral.png" alt="Estrutura de madeira vista de lateral" width="1200" height="800" loading="lazy" decoding="async"></a>
+        <div class="prod-txt"><h3>Galinheiro de madeira</h3><p>Estrutura firme pras suas galinhas.</p>
+        <p class="prod-links"><a href="galinheiro-de-madeira.html">Ver detalhes</a><a class="prod-wa" href="https://wa.me/5564992070004?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20de%20galinheiro%20de%20madeira%20sob%20medida." target="_blank" rel="noopener noreferrer">Pedir orçamento</a></p></div>
+      </article>
+<article class="prod">
+        <a class="prod-foto" href="chiqueiro-de-madeira.html"><img src="images/rancho-vista-frontal-2.png" alt="Estrutura de madeira entre árvores" width="1200" height="800" loading="lazy" decoding="async"></a>
+        <div class="prod-txt"><h3>Chiqueiro de madeira</h3><p>Feito sob medida pra sua criação.</p>
+        <p class="prod-links"><a href="chiqueiro-de-madeira.html">Ver detalhes</a><a class="prod-wa" href="https://wa.me/5564992070004?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20de%20chiqueiro%20de%20madeira%20sob%20medida." target="_blank" rel="noopener noreferrer">Pedir orçamento</a></p></div>
+      </article>
     </div>
-  </header>
+  </div></section>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-tag"><span></span> Madeira selecionada · Projeto sob medida</div>
-          <h1>Estruturas de madeira <em>feitas para o seu espaço.</em></h1>
-          <p>Ranchos e projetos sob medida, fabricados com cuidado na nossa sede e montados no local. A montagem é feita no local, sem alvenaria, com prazo definido conforme as condições do terreno e a concretagem das bases.</p>
-          <div class="hero-actions">
-            <a class="button" href="#configurador">Peça seu orçamento pelo WhatsApp <span aria-hidden="true">↗</span></a>
-            <a class="button button-outline" href="#modelos">Conheça os modelos</a>
-          </div>
-          <div class="hero-note">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
-            A etapa no local pode levar até 3 dias, dependendo do terreno e da concretagem das bases.
-          </div>
-        </div>
-        <div class="hero-photo">
-          <img src="images/rancho-panoramica.png" alt="Vista ampla do rancho em madeira com telhado cerâmico, deck e vegetação ao redor" fetchpriority="high">
-          <div class="photo-caption">
-            <div><small>Projeto executado</small><strong>Madeira, conforto e natureza</strong></div>
-            <span class="caption-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-          </div>
-        </div>
-      </div>
-    </section>
+  <section class="passos" id="como-funciona"><div class="container">
+    <h2>Como funciona</h2>
+    <p class="sub">Três passos, sem obra bagunçada no seu terreno.</p>
+    <ol>
+      <li><span class="num">Passo 1</span><br><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h6M4 4v6M20 20h-6M20 20v-6"/></svg>
+        <h3>Você escolhe e configura</h3><p>Modelo, tamanho e acabamento, pelo configurador ou no WhatsApp.</p></li>
+      <li><span class="num">Passo 2</span><br><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg>
+        <h3>Montamos no seu terreno</h3><p>A estrutura chega pré-fabricada e é montada no local.</p></li>
+      <li><span class="num">Passo 3</span><br><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+        <h3>Sem alvenaria, pronto pra usar</h3><p>Nada de tijolo e cimento: terminou de montar, é só aproveitar.</p></li>
+    </ol>
+  </div></section>
 
-    <section class="section intro" id="sobre">
-      <div class="container intro-grid">
-        <div class="intro-photo">
-          <img src="images/rancho-detalhe.png" alt="Detalhe da estrutura aparente de madeira e da cobertura de telhas cerâmicas" loading="lazy" decoding="async">
-          <div class="photo-stamp"><strong>100% madeira</strong><span>Um sistema construtivo sem alvenaria, pensado para o seu espaço.</span></div>
-        </div>
-        <div class="intro-copy">
-          <p class="eyebrow">Construção consciente, acabamento artesanal</p>
-          <h2>Do primeiro corte à montagem, tudo pensado nos detalhes.</h2>
-          <p>Fabricamos ranchos e quiosques exclusivamente em madeira de qualidade, com opções selecionadas de madeira de demolição, telhas e placas decorativas. Cada projeto é desenhado para combinar com a sua necessidade e as características do local.</p>
-          <div class="feature-list">
-            <div class="feature">
-              <svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4 6 3v15M9 21v-6h6v6M9 9h.01M15 9h.01"/></svg>
-              <div><strong>Zero alvenaria</strong><span>Sistema construtivo em madeira, do começo ao fim.</span></div>
-            </div>
-            <div class="feature">
-              <svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="10"/></svg>
-              <div><strong>Prazo conforme o terreno</strong><span>O prazo é definido conforme a preparação do terreno e a concretagem das bases.</span></div>
-            </div>
-            <div class="feature">
-              <svg class="icon" viewBox="0 0 24 24"><path d="M3 7 12 3l9 4-9 4-9-4Z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>
-              <div><strong>Escolha de materiais</strong><span>Com material incluso ou com o material fornecido por você.</span></div>
-            </div>
-            <div class="feature">
-              <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
-              <div><strong>Projeto sob medida</strong><span>Personalizado dentro das possibilidades técnicas do sistema.</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <section id="obras"><div class="container">
+    <h2>Veja de perto</h2>
+    <p class="sub">Fotos e vídeos de estrutura pronta, do jeito que fica no terreno.</p>
+    <div class="galeria"><img src="images/rancho-frontal.png" alt="Vista frontal do rancho com deck" width="1200" height="800" loading="lazy" decoding="async"><img src="images/rancho-vista-lateral.png" alt="Vista lateral do deck coberto" width="1200" height="800" loading="lazy" decoding="async"><img src="images/rancho-detalhe.png" alt="Detalhe das vigas de madeira" width="1200" height="800" loading="lazy" decoding="async"><img src="images/rancho-vista-frontal-2.png" alt="Rancho entre árvores e jardim" width="1200" height="800" loading="lazy" decoding="async"><img src="images/rancho-vista-completa.png" alt="Rancho com veículo sob a cobertura" width="1200" height="800" loading="lazy" decoding="async"><img src="images/rancho-panoramica.png" alt="Vista panorâmica do rancho" width="1200" height="800" loading="lazy" decoding="async"></div>
+    <div class="videos">
+      <video controls preload="none" playsinline poster="images/rancho-panoramica.png"><source src="videos/apresentacao-rancho.mp4" type="video/mp4">Seu navegador não conseguiu reproduzir este vídeo.</video>
+      <video controls preload="none" playsinline poster="images/rancho-vista-lateral.png"><source src="videos/rancho-em-detalhes.mp4" type="video/mp4">Seu navegador não conseguiu reproduzir este vídeo.</video>
+    </div>
+  </div></section>
 
-    <section class="section" id="processo">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Simples, transparente e bem planejado</p>
-          <h2>Da sua ideia à montagem, em quatro etapas.</h2>
-          <p>Após definirmos o projeto e os materiais, fabricamos a estrutura na sede. Depois, a equipe realiza a montagem no local, com prazo definido conforme o terreno e a concretagem das bases.</p>
-        </div>
-        <div class="process-grid">
-          <article class="step"><span class="step-number">01</span><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span><h3>Escolha ou personalize</h3><p>Partimos de um modelo de referência ou desenhamos uma proposta para a sua necessidade.</p></article>
-          <article class="step"><span class="step-number">02</span><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span><h3>Defina os materiais</h3><p>Escolha a modalidade completa, com materiais e mão de obra, ou mão de obra + projeto, com material fornecido por você conforme especificação técnica.</p></article>
-          <article class="step"><span class="step-number">03</span><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-7h6v7"/></svg></span><h3>Fabricamos na sede</h3><p>Cortamos, preparamos e pré-montamos a estrutura antes de levar até você.</p></article>
-          <article class="step"><span class="step-number">04</span><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M5 5l14 14M19 5 5 19"/></svg></span><h3>Montagem no local</h3><p>O prazo é definido conforme as condições do terreno e a concretagem das bases.</p></article>
-        </div>
-        <p class="process-callout"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> O prazo é estimado caso a caso, de acordo com o terreno e o preparo das bases.</p>
-      </div>
-    </section>
-
-    <section class="section applications" id="aplicacoes">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Muito além do rancho</p>
-          <h2>Um projeto de madeira, muitas possibilidades.</h2>
-          <p>Planejamos estruturas sob medida para diferentes necessidades, sempre considerando o uso, o terreno e as especificações de cada projeto.</p>
-        </div>
-        <div class="application-grid">
-          <article class="application-card"><span class="application-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-3-2-5-4-7 0 4-2 4-2 4 0-4-2-7-5-9 1 4-1 6-2 9a7 7 0 0 0 6 10Z"/></svg></span><h3><a href="area-gourmet-fogao-a-lenha.html" style="color:inherit;text-decoration:none">Casa de fogão a lenha</a></h3></article>
-          <article class="application-card"><span class="application-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3V10Z"/><path d="M7 20v-7h10v7M9 16h6"/></svg></span><h3><a href="garagem-de-madeira.html" style="color:inherit;text-decoration:none">Garagem</a></h3></article>
-          <article class="application-card"><span class="application-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 15c0-4 3-7 7-7 3 0 5 2 6 5l3 2v3h-2"/><path d="M4 18H2v-3l3-2M7 18h7M9 10l-2-3 3-2M17 11l2-2 2 1"/></svg></span><h3><a href="galinheiro-de-madeira.html" style="color:inherit;text-decoration:none">Galinheiro</a></h3></article>
-          <article class="application-card"><span class="application-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 12 6 8h9l3 3 3 1v5h-2"/><path d="M4 17H2v-4l2-1M7 17h8M17 9l2-2M6 8 5 6"/></svg></span><h3><a href="chiqueiro-de-madeira.html" style="color:inherit;text-decoration:none">Chiqueiro</a></h3></article>
-          <article class="application-card"><span class="application-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m14 7 3-3 3 3-3 3M5 19l9-9M4 5l5 5M3 8l5-5M14 14l5 5"/></svg></span><h3>Casa de ferramentas</h3></article>
-          <article class="application-card"><span class="application-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18M21 3v18M3 12h18M7 7h.01M17 7h.01M7 17h.01M17 17h.01"/></svg></span><h3><a href="area-gourmet-fogao-a-lenha.html" style="color:inherit;text-decoration:none">Área gourmet</a></h3></article>
-          <article class="application-card"><span class="application-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><h3>Outros espaços sob medida</h3></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section catalog" id="modelos">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Um projeto em destaque</p>
-          <h2>Um rancho de madeira para aproveitar cada momento.</h2>
-          <p>Conheça de perto um projeto com estrutura aparente, telhado cerâmico e espaço aberto integrado à natureza.</p>
-        </div>
-        <div class="model-grid">
-          <article class="model-card">
-            <div class="model-gallery">
-              <img src="images/rancho-panoramica.png" alt="Vista panorâmica do rancho com estrutura de madeira e telhado cerâmico" loading="lazy" decoding="async">
-              <img src="images/rancho-detalhe.png" alt="Detalhe das vigas e da cobertura de telhas cerâmicas" loading="lazy" decoding="async">
-              <img src="images/rancho-frontal.png" alt="Vista frontal do rancho aberto com deck e vegetação ao redor" loading="lazy" decoding="async">
-              <img src="images/rancho-vista-frontal-2.png" alt="Vista frontal do rancho entre árvores e jardim" loading="lazy" decoding="async">
-              <img src="images/rancho-vista-lateral.png" alt="Vista lateral do deck coberto e da estrutura de madeira" loading="lazy" decoding="async">
-              <img src="images/rancho-vista-completa.png" alt="Rancho com veículo estacionado sob a cobertura, mostrando a dimensão do espaço" loading="lazy" decoding="async">
-              <span class="model-label">Fotos do projeto</span>
-            </div>
-            <div class="model-content"><h3>Rancho com Telhado Cerâmico</h3><p>Um espaço aberto e acolhedor, com estrutura aparente de madeira, telhado colonial de telhas cerâmicas e deck elevado. A cobertura cria sombra para descansar e reunir pessoas ao ar livre, em harmonia com o verde ao redor.</p><ul class="model-specs"><li><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 4 6-7"/></svg>Dimensões definidas sob medida</li><li><svg class="icon" viewBox="0 0 24 24"><path d="M3 12h18M5 12V6h14v6M7 12v7m10-7v7"/></svg>Cobertura em telha cerâmica</li><li><svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>Estrutura de madeira aparente</li><li><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>Montagem no local, sem alvenaria</li></ul><button class="button quote-model" type="button" data-model="Rancho com Telhado Cerâmico">Solicitar orçamento deste modelo <span aria-hidden="true">↗</span></button></div>
-          </article>
-        </div>
-        <p class="catalog-footnote">Medidas, acabamentos e prazo são definidos para cada projeto, conforme as condições do terreno e a concretagem das bases.</p>
-      </div>
-    </section>
-
-    <section class="section video-section" id="video">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Veja em movimento</p>
-          <h2>Conheça o rancho em vídeo.</h2>
-          <p>Assista às apresentações e veja mais detalhes deste projeto.</p>
-        </div>
-        <div class="video-grid">
-          <article class="video-card">
-            <video controls preload="none" playsinline poster="images/rancho-panoramica.png">
-              <source src="videos/apresentacao-rancho.mp4" type="video/mp4">
-              Seu navegador não conseguiu reproduzir este vídeo.
-            </video>
-            <h3>Apresentação do rancho</h3>
-          </article>
-          <article class="video-card">
-            <video controls preload="none" playsinline poster="images/rancho-vista-lateral.png">
-              <source src="videos/rancho-em-detalhes.mp4" type="video/mp4">
-              Seu navegador não conseguiu reproduzir este vídeo.
-            </video>
-            <h3>Mais detalhes do projeto</h3>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="materiais">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Texturas que contam histórias</p>
-          <h2>Materiais e acabamentos para escolher com calma.</h2>
-          <p>Combine madeiras, coberturas e detalhes decorativos para chegar à atmosfera que imaginou.</p>
-        </div>
-        <div class="materials-grid">
-          <article class="material-card"><div class="material-body"><span class="material-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><h3>Madeiras selecionadas</h3><p>Consulte as opções disponíveis, incluindo madeiras de demolição selecionadas, espécies adequadas ao projeto e acabamentos de proteção.</p></div></article>
-          <article class="material-card"><div class="material-body"><span class="material-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></svg></span><h3>Opções de telhas</h3><p>Escolha entre cerâmica, ecológica, shingle e outras opções compatíveis com o desenho e as especificações técnicas.</p></div></article>
-          <article class="material-card"><div class="material-body"><span class="material-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 15 5-5 4 4 3-3 6 6M8 8h.01"/></svg></span><h3>Detalhes decorativos</h3><p>Placas decorativas, detalhes de acabamento e complementos para deixar o espaço com a sua identidade.</p></div></article>
-        </div>
-        <div class="material-note">Disponibilidade, aplicação e especificações dos materiais são confirmadas durante o desenvolvimento do projeto.</div>
-      </div>
-    </section>
-
-    <section class="section configurator" id="configurador">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Um bom começo para o seu projeto</p>
-          <h2>Monte seu rancho.</h2>
-          <p>Conte o que está imaginando. Organizamos suas escolhas em uma mensagem pronta para enviar pelo WhatsApp.</p>
-        </div>
-        <div class="config-box">
-          <form class="config-form" id="quote-form">
+  <section class="configurador" id="configurador"><div class="container">
+    <h2>Monte seu rancho</h2>
+    <p class="sub">Responda rapidinho: suas escolhas viram uma mensagem pronta no nosso WhatsApp.</p>
+    <form class="config-form" id="quote-form">
             <div class="field">
               <label for="project-size">Tamanho aproximado</label>
               <select id="project-size" name="size" required>
@@ -508,55 +172,35 @@
                 <label class="choice"><input type="radio" name="materials" value="Já tenho o material"> Já tenho o material</label>
               </div>
             </fieldset>
-            <button type="submit" class="button button-light config-submit">Solicitar orçamento personalizado <span aria-hidden="true">↗</span></button>
+            <button type="submit" class="button button-light config-submit">Pedir orçamento no WhatsApp</button>
             <p class="config-help">O envio abre o WhatsApp com as informações preenchidas. Nenhum dado é armazenado neste site.</p>
           </form>
-        </div>
-      </div>
-    </section>
+  </div></section>
 
-    <section class="section contact" id="contato">
-      <div class="container contact-panel">
-        <div class="contact-copy">
-          <p class="eyebrow">Vamos conversar sobre o seu projeto</p>
-          <h2>Um espaço feito para você começa com uma boa conversa.</h2>
-          <p>Fale diretamente com nossa equipe para tirar dúvidas, compartilhar referências e combinar os próximos passos.</p>
-          <div class="contact-details">
-            <a class="contact-link" href="https://wa.me/5564992070004" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 4a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.4Z"/></svg>(64) 99207-0004</a>
-          </div>
-          <p class="contact-note">CLN 216, Bloco A, Loja 58B, Asa Norte, Brasília/DF, CEP 70875-510<br>Segunda a sexta, das 8h às 18h<br>Área de atendimento: Plano Piloto (Asa Norte, Asa Sul, Noroeste, Cruzeiro e Sudoeste), Lago Norte e Lago Sul (incluindo Varjão e Granja do Torto), Guará I e II, Park Way, Jardim Botânico e Paranoá.</p>
-        </div>
-        <div class="contact-actions">
-          <p>Fale com a equipe pelo WhatsApp:</p>
-          <a class="button" href="https://wa.me/5564992070004?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20um%20rancho%20ou%20quiosque%20sob%20medida." target="_blank" rel="noopener noreferrer">WhatsApp — (64) 99207-0004 <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-          <p class="contact-note">Segunda a sexta, das 8h às 18h.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a class="brand" href="#inicio">
-            <span class="brand-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 19 12 5l9 14M6 15h12M9 10h6M5 19h14"/></svg></span>
-            <span><span class="brand-name">Ranchos 2 Irmãos</span><span class="brand-subtitle">Feito para viver bem</span></span>
-          </a>
-          <p>Ranchos e quiosques em madeira, feitos sob medida e pré-fabricados com cuidado para transformar seu espaço de lazer.</p>
-        </div>
-        <div><h3>Atendimento</h3><div class="footer-links"><a href="https://wa.me/5564992070004" target="_blank" rel="noopener noreferrer">(64) 99207-0004</a><span>Segunda a sexta, das 8h às 18h</span></div></div>
-        <div><h3>Onde estamos</h3><div class="footer-links"><span>CLN 216, Bloco A, Loja 58B, Asa Norte, Brasília/DF, CEP 70875-510</span><span>Área de atendimento: Plano Piloto (Asa Norte, Asa Sul, Noroeste, Cruzeiro e Sudoeste), Lago Norte e Lago Sul (incluindo Varjão e Granja do Torto), Guará I e II, Park Way, Jardim Botânico e Paranoá.</span><a href="#configurador">Peça seu orçamento personalizado</a></div></div>
-      </div>
-      <div class="footer-bottom"><span>© <span id="current-year"></span> Ranchos 2 Irmãos. Todos os direitos reservados.</span><span>Madeira selecionada. Projeto com identidade.</span></div>
+  <section class="contato" id="contato"><div class="container">
+    <div>
+      <h2>Fala com a gente</h2>
+      <p><strong>WhatsApp:</strong> <a href="https://wa.me/5564992070004?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20de%20estrutura%20de%20madeira%20sob%20medida." target="_blank" rel="noopener noreferrer">(64) 99207-0004</a></p>
+      <p><strong>Horário:</strong> segunda a sexta, das 8h às 18h</p>
+      <p><strong>Loja:</strong> CLN 216, Bloco A, Loja 58B, Asa Norte, Brasília/DF, CEP 70875-510</p>
     </div>
-  </footer>
-
-  <a class="floating-whatsapp" href="https://wa.me/5564992070004?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20ranchos%20e%20quiosques%20sob%20medida." target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp">
-    <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 4a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.4Z"/></svg>
-  </a>
-
-  <script>
+    <div>
+      <h3>Onde atendemos</h3>
+      <p>Plano Piloto (Asa Norte, Asa Sul, Noroeste, Cruzeiro e Sudoeste), Lago Norte e Lago Sul (incluindo Varjão e Granja do Torto), Guará I e II, Park Way, Jardim Botânico e Paranoá.</p>
+      <p><a class="btn" href="https://wa.me/5564992070004?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20de%20estrutura%20de%20madeira%20sob%20medida." target="_blank" rel="noopener noreferrer">Pedir orçamento no WhatsApp</a></p>
+    </div>
+  </div></section>
+</main>
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div><span class="brand-name">Ranchos 2 Irmãos</span><p>Estruturas de madeira sob medida, pré-fabricadas e montadas no local, sem alvenaria.</p></div>
+    <div><h3>Atendimento</h3><div class="footer-links"><a href="https://wa.me/5564992070004" target="_blank" rel="noopener noreferrer">(64) 99207-0004</a><span>Segunda a sexta, das 8h às 18h</span></div></div>
+    <div><h3>Onde estamos</h3><div class="footer-links"><span>CLN 216, Bloco A, Loja 58B, Asa Norte, Brasília/DF, CEP 70875-510</span><a href="#configurador">Monte seu rancho</a></div></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="current-year"></span> Ranchos 2 Irmãos</span></div>
+</div></footer>
+<a class="btn flutuante" href="https://wa.me/5564992070004?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20de%20estrutura%20de%20madeira%20sob%20medida." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+<script>
     const menuToggle = document.getElementById('menu-toggle');
     const navLinks = document.getElementById('nav-links');
 
